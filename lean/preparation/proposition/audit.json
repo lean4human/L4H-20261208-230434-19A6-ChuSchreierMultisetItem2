@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the interval is empty and the ground multiset is {1}.",
+      "clause": "ground-multiset",
+      "conclusion": "The ground multiset has exactly the required multiplicity profile.",
+      "definitions": "The paper repeats each i from 1 to n−1 twice and places one copy of n at the end. Lean implements this with the closed interval, replicate 2, and the singleton multiset.",
+      "dependencies": "Finset.Icc, Multiset.replicate and multiset addition.",
+      "hypotheses": "s = 2 and the top multiplicity is 1.",
+      "nonvacuity": "For every positive n the singleton {n} is present.",
+      "quantifiers": "For each positive integer n, the ground multiset is defined independently for that n.",
+      "scope_and_credit": "Chu, Geng, King, Miller, Tresch and Vasseur, arXiv v1 §5 and Integers §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only admissible submultiset is {1}.",
+      "clause": "admissible-submultisets",
+      "conclusion": "The filtered finset cardinality is a_n, embedded in the integers.",
+      "definitions": "Multiset.powerset enumerates submultisets, toFinset identifies repetitions of the same multiset, F.card counts multiplicity, and the minimum of the support agrees with min F.",
+      "dependencies": "Mathlib Multiset.powerset, Multiset.toFinset, Finset.min' and cardinality.",
+      "hypotheses": "The witness n ∈ F gives a nonempty support. Specializing q min F ≥ p |F| at p = 1 and q = 3 gives F.card ≤ 3 min F.",
+      "nonvacuity": "For every n ≥ 1, {n} is admissible because 1 ≤ 3n.",
+      "quantifiers": "For each positive n, filter each distinct submultiset F of the ground multiset.",
+      "scope_and_credit": "The family definition in §5 applies at s = 2, p = 1, q = 3 with uncolored multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The five equalities start at the first index of the source sequence.",
+      "clause": "initial-values",
+      "conclusion": "The respective counts are 1, 3, 6, 13 and 31.",
+      "definitions": "Each value is the cardinality of the defined admissible family.",
+      "dependencies": "Multiset and finset counting with a natural-to-integer cast.",
+      "hypotheses": "The ground multiset and admissibility condition are the same as for the recurrence.",
+      "nonvacuity": "Direct enumeration of multiplicity vectors yields the five values. They also check in Lean by kernel reduction.",
+      "quantifiers": "The five indices 1, 2, 3, 4 and 5.",
+      "scope_and_credit": "The first five entries of item 2 in the 2025 preprint and 2026 journal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the last lag is a₁ and natural subtraction agrees with integer index subtraction throughout the range.",
+      "clause": "order-five-recurrence",
+      "conclusion": "The coefficients at lags 1 through 5 are 3, −3, 4, −2 and 1, and the equality is over ℤ.",
+      "definitions": "Each a-term uses the same admissible multiset count cast to ℤ. The lag indices use natural subtraction.",
+      "dependencies": "The frozen claim uses Mathlib only. The later proof uses the upstream theorem item2_positive at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "hypotheses": "All five lag indices must remain in the positive domain of the source sequence, which holds exactly for n ≥ 6.",
+      "nonvacuity": "The n = 6 identity yields 73 and the five initial values determine every later term by induction.",
+      "quantifiers": "For every natural n satisfying 6 ≤ n, equivalent to every integer n ≥ 6.",
+      "scope_and_credit": "This is §5 item 2 at (2,1,3). The six article authors posed the conjecture and TrureTuring PR #41924 subsequently proved it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "485c23e736fcd7ee18d5446dac11bdaf277a5a205fd776779bb4cad1cd30b80d",
+  "repository": "lean4human/L4H-20261208-230434-19A6-ChuSchreierMultisetItem2",
+  "reviewer_operation": "site-review-5ytHDoWistLeQR45btp7pZZjeKEuA6j9mRvVuniWJdw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source includes the ground multiset, both conditions on counted submultisets, the five initial counts and every positive-index instance of the printed five-lag recurrence. Its four clauses cover these in the exact Lean target. The recurrence and its five initial counts also imply each of the other eight entries in the printed sample list. The six authors, 2025 preprint, matching 2026 journal location and subsequent TrureTuring proof were independently checked.",
+  "source_digest": "bf09ca10b90ade91e932b8937fc30d84b699c9e6e94aa9d526bd84cb05478b56",
+  "target_id": "proposition"
+}
