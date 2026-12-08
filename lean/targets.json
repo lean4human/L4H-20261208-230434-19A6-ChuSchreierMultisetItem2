@@ -24,6 +24,30 @@
           "value": "五个初值和五个整数系数确定了这族 Schreier 型子多重集的后续全部计数。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 1 gives the singleton ground multiset and count 1. n = 6 is the first recurrence index and all five lags are ≥ 1.",
+        "correspondence": {
+          "conclusion": "The first five counts are 1, 3, 6, 13 and 31. For n ≥ 6 the integer recurrence has lag coefficients 3, −3, 4, −2 and 1.",
+          "correspondence": "Multiset.powerset followed by toFinset counts each multiplicity profile once. F.card is its total multiplicity and min' of its support is its least element. Cast the number of admissible profiles to ℤ for the signed equation. The remaining eight printed samples follow from the initial values and recurrence.",
+          "definitions": "For positive n, the ground multiset contains two copies of 1 through n−1 and one copy of n. Count distinct submultisets F containing n with |F| ≤ 3 min F.",
+          "hypotheses": "Fix (s,p,q) = (2,1,3). Submultiset cardinality counts repetitions. Membership of n makes min F defined. The recurrence starts at n = 6 so all five lagged indices are positive.",
+          "reviewer": "site-review-5ytHDoWistLeQR45btp7pZZjeKEuA6j9mRvVuniWJdw",
+          "scope": "This concrete conjecture fixes (2,1,3). The other four listed conjectures use distinct parameter triples. Problem 2 quantifies all positive triples and Problem 1 allows arbitrary multiplicities.",
+          "source_statement": "Integers 26 (2026), #A53, printed and PDF p. 19, §5 family definition and item 2. The same text and coefficients appear in arXiv:2509.05158v1, §5 item (2)."
+        },
+        "dependencies": "The article defines the family and supplies samples. Mathlib formalizes the count. The later fixed TrureTuring result item2_positive proves the universal recurrence, and the reviewed adapter checks the initial values by kernel computation.",
+        "domains": "n is a positive integer in the source. Lean uses ℕ and states the recurrence for n ≥ 6. Every recurrence value is an integer.",
+        "evidence": {
+          "audit_sha256": "aba124dd25a558f644785d95754a1e9388361f19c162daf20ddc8b87a026df75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "485c23e736fcd7ee18d5446dac11bdaf277a5a205fd776779bb4cad1cd30b80d"
+        },
+        "nonvacuity": "For every positive n the submultiset {n} meets the inequality. Independent enumeration reproduces all thirteen printed sample values.",
+        "preparer": "site-publication-69cdd2be8bfbd471c2cee6f42cbca0276526fa88",
+        "reviewer": "site-review-5ytHDoWistLeQR45btp7pZZjeKEuA6j9mRvVuniWJdw",
+        "source_sha256": "bf09ca10b90ade91e932b8937fc30d84b699c9e6e94aa9d526bd84cb05478b56",
+        "target_digest": "d0c70d8301d387dc555c3a3749e6ea56d6079fa6885371b79dc7b99a4e6a6fb6"
+      },
       "source": {
         "authors": [
           "Hùng Việt Chu",
@@ -39,7 +63,7 @@
         "revision": "69cdd2be8bfbd471c2cee6f42cbca0276526fa88",
         "sha256": "bf09ca10b90ade91e932b8937fc30d84b699c9e6e94aa9d526bd84cb05478b56"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0c70d8301d387dc555c3a3749e6ea56d6079fa6885371b79dc7b99a4e6a6fb6"
     }
   }
